@@ -7,7 +7,7 @@
  * Formhook endpoint of the inquiry form. Not a secret: it is visible in every browser request.
  * Formhook only accepts browser requests from the origins allowed in the form's settings.
  */
-export const FORM_ENDPOINT = "https://formhook.app/f/FORMHOOK_KEY_EINTRAGEN";
+export const FORM_ENDPOINT = "https://formhook.app/f/fh_AcI5YfyxRXS1NGBWQ0AwRyrZD1vUrh3d";
 
 /**
  * Builds the fields that Formhook stores and shows in the notification mail.
