@@ -19,8 +19,8 @@ Build path: code-led. Chosen sketch: docs/design/sketch-etikett-laden.html
 - **FORM:** grounded candidate "Etikett-Laden", list position 1 of the safer lineup; seed:7cdcfa3a9e69acda
 - **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
-## Open decisions
+## Decided
 
-- Inquiry delivery mechanism (no running costs, GDPR).
-- Content editing for non-programmers.
-- Logo: keep blackletter wordmark as in the sketch, or redesign.
+- Inquiry via mailto (docs/decisions/0002-inquiry-via-mailto.md).
+- Content from a Google Sheet (docs/decisions/0003-content-from-google-sheet.md).
+- Logo: blackletter wordmark set as type for launch; redesign after launch.
