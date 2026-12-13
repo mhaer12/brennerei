@@ -44,8 +44,8 @@ flowchart LR
 
 1. A visitor clicks "In die Anfrage" on a card. `inquiry/store.js` updates the list in `localStorage` and fires `inquiry:change`.
 2. The header count, the card steppers and, on `anfrage.html`, the list re-render from the stored list.
-3. On submit, `inquiry/inquiry.js` resolves the list against the catalog, composes subject and body, and builds a `mailto:` link to info@hofbrennerei-leisteneck.de. If the link is longer than 1,800 characters, the page asks the visitor to copy the text instead.
-4. Nothing is sent by the website itself (see `docs/decisions/0002-inquiry-via-mailto.md`).
+3. On submit, `inquiry/inquiry.js` resolves the list against the catalog and composes subject and body. `inquiry/send.js` posts them with the contact fields as JSON to Formhook.
+4. Formhook stores the inquiry (Hetzner, Germany) and mails a notification to the account address (see `docs/decisions/0004-inquiry-via-formhook.md`). On success the list is cleared; on failure list and form stay, and the page offers "copy text" plus the mail address.
 
 ## Data contract
 

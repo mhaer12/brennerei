@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anfrage – Hofbrennerei Leisteneck</title>
-  <meta name="description" content="Ihre Anfrage an die Hofbrennerei Leisteneck: Sorten prüfen, Kontaktdaten eintragen und per E-Mail senden.">
+  <meta name="description" content="Ihre Anfrage an die Hofbrennerei Leisteneck: Sorten prüfen, Kontaktdaten eintragen und unverbindlich absenden.">
   <meta name="theme-color" content="#fbf8f1">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -87,14 +87,18 @@
               </div>
               <p class="error" id="privacy-error"></p>
             </div>
-            <div class="form-actions">
-              <button type="submit" class="btn">Anfrage per E-Mail senden</button>
-              <button type="button" class="btn btn-quiet" data-action="copy">Text kopieren</button>
+            <div class="hp-field" aria-hidden="true">
+              <label for="_gotcha">Bitte leer lassen</label>
+              <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
             </div>
-            <p class="hint" data-copy-note aria-live="polite">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht an info@hofbrennerei-leisteneck.de. Ohne E-Mail-Programm nutzen Sie „Text kopieren“.</p>
+            <div class="form-actions">
+              <button type="submit" class="btn">Anfrage senden</button>
+              <button type="button" class="btn btn-quiet" data-action="copy" hidden>Text kopieren</button>
+            </div>
+            <p class="hint" data-copy-note aria-live="polite">Ihre Anfrage geht direkt an uns. Eine Antwort bekommen Sie per E-Mail.</p>
             <div class="status" data-inquiry-status tabindex="-1" role="status" hidden></div>
             <details class="mail-preview">
-              <summary>Vorschau der E-Mail</summary>
+              <summary>Vorschau Ihrer Anfrage</summary>
               <pre data-inquiry-preview></pre>
             </details>
           </form>

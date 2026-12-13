@@ -55,7 +55,7 @@ Out of scope:
 ## Decisions
 
 - Design direction "Etikett-Laden": calm, legible shop; product cards framed like the bottle label; blackletter only in the wordmark. Contract in `.impeccable/surfaces/index-html.md`, chosen sketch `docs/design/sketch-etikett-laden.html`.
-- Inquiry is sent through the visitor's mail program (`mailto:`), see `docs/decisions/0002-inquiry-via-mailto.md`.
+- Inquiry is sent through the form service Formhook (EU hosting, DPA), see `docs/decisions/0004-inquiry-via-formhook.md`. Replaces the `mailto:` approach of ADR 0002.
 - Products and offers come from a Google Sheet, see `docs/decisions/0003-content-from-google-sheet.md`.
 - Logo: blackletter wordmark set as type for launch; a logo redesign is a separate task after launch.
 

@@ -8,12 +8,11 @@ import {
   resolveLines,
   totalPrice,
   composeMail,
-  buildMailto,
-  MAILTO_SAFE_LENGTH,
   MAX_QUANTITY,
   sanitizeItems,
   pruneItems,
 } from "../site/src/modules/inquiry/inquiry.js";
+import { buildSubmission, sendInquiry } from "../site/src/modules/inquiry/send.js";
 
 const catalog = {
   products: [
@@ -91,18 +90,36 @@ test("mail without items is a plain contact request", () => {
   assert.doesNotMatch(body, /Summe/);
 });
 
-test("mailto encodes subject and body with CRLF line breaks", () => {
-  const href = buildMailto("info@example.org", "Anfrage: Ä", "Zeile 1\nZeile 2");
-  assert.equal(href, "mailto:info@example.org?subject=Anfrage%3A%20%C3%84&body=Zeile%201%0D%0AZeile%202");
+test("submission carries the contact fields, the full inquiry text and the empty honeypot", () => {
+  const mail = { subject: "Anfrage über die Website: Erika Muster", body: "Grüß Gott,\n..." };
+  assert.deepEqual(buildSubmission(mail, { ...customer, phone: " 0871 123 " }, ""), {
+    name: "Erika Muster",
+    email: "erika@example.org",
+    telefon: "0871 123",
+    abholung: "Samstag Vormittag",
+    betreff: "Anfrage über die Website: Erika Muster",
+    anfrage: "Grüß Gott,\n...",
+    _gotcha: "",
+  });
 });
 
-test("a long inquiry exceeds the safe mailto length", () => {
-  const many = catalog.products.flatMap((p) => Array.from({ length: 30 }, () => p.id));
-  let list = [];
-  for (const id of many) list = addItem(list, id);
-  const lines = resolveLines(list, catalog);
-  const { subject, body } = composeMail(lines, { ...customer, message: "x".repeat(2000) });
-  assert.ok(buildMailto("info@example.org", subject, body).length > MAILTO_SAFE_LENGTH);
+test("send posts JSON to the endpoint and reports success", async () => {
+  let call;
+  const fakeFetch = async (url, init) => {
+    call = { url, init };
+    return { ok: true, status: 200 };
+  };
+  const ok = await sendInquiry("https://formhook.app/f/fh_test", { name: "Erika" }, fakeFetch);
+  assert.equal(ok, true);
+  assert.equal(call.url, "https://formhook.app/f/fh_test");
+  assert.equal(call.init.method, "POST");
+  assert.equal(call.init.headers["Content-Type"], "application/json");
+  assert.deepEqual(JSON.parse(call.init.body), { name: "Erika" });
+});
+
+test("send reports failure on an error status and on a network error", async () => {
+  assert.equal(await sendInquiry("https://x", {}, async () => ({ ok: false, status: 403 })), false);
+  assert.equal(await sendInquiry("https://x", {}, async () => { throw new TypeError("offline"); }), false);
 });
 
 // Regression: tampered or stale storage must not produce wrong counts or a "non-empty" empty list.

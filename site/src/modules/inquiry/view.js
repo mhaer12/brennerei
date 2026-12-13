@@ -1,12 +1,13 @@
 /**
  * Inquiry UI: add/quantity controls in every `data-inquiry-slot`, the count in the header,
- * and the inquiry page (`data-inquiry-page`) with list, form and mail sending.
+ * and the inquiry page (`data-inquiry-page`) with list, form and sending.
  */
 
 import { loadCatalog } from "../../shared/data.js";
 import { formatEuro } from "../../shared/format.js";
 import { esc } from "../../shared/html.js";
-import { MAILTO_SAFE_LENGTH, buildMailto, composeMail, countItems, pruneItems, resolveLines, totalPrice } from "./inquiry.js";
+import { composeMail, countItems, pruneItems, resolveLines, totalPrice } from "./inquiry.js";
+import { FORM_ENDPOINT, buildSubmission, sendInquiry } from "./send.js";
 import { CHANGE_EVENT, add, change, clear, readItems, remove, replace } from "./store.js";
 
 const RECIPIENT = "info@hofbrennerei-leisteneck.de";
@@ -110,7 +111,7 @@ function announce(text) {
 /* ---------- Inquiry page ---------- */
 
 /**
- * Wires up the inquiry page: list with quantity controls, mail preview, validation and sending.
+ * Wires up the inquiry page: list with quantity controls, text preview, validation and sending.
  * @param {HTMLElement} page Root of the inquiry page.
  * @returns {Promise<void>} Resolves after the first render.
  */
@@ -186,24 +187,34 @@ async function mountPage(page) {
   window.addEventListener(CHANGE_EVENT, renderList);
   form.addEventListener("input", () => { preview.textContent = mailText(currentMail()); });
 
-  form.addEventListener("submit", (event) => {
+  const submit = form.querySelector("[type=submit]");
+  const copyButton = page.querySelector("[data-action='copy']");
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submit.disabled) return; // a second click while sending must not send twice
     if (!validate(form, resolveLines(readItems(), catalog).length > 0)) return;
-    const { subject, body } = currentMail();
-    const href = buildMailto(RECIPIENT, subject, body);
+    submit.disabled = true;
+    submit.textContent = "Wird gesendet …";
+    const submission = buildSubmission(currentMail(), readCustomer(form), form.elements._gotcha.value);
+    const ok = await sendInquiry(FORM_ENDPOINT, submission);
+    submit.disabled = false;
+    submit.textContent = "Anfrage senden";
     status.hidden = false;
-    if (href.length <= MAILTO_SAFE_LENGTH) {
-      window.location.href = href;
-      status.innerHTML = `<p><strong>Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage.</strong> Erst wenn Sie die E-Mail dort absenden, kommt sie bei uns an.</p>
-        <p>Es öffnet sich nichts? Dann kopieren Sie den Text und senden ihn an <a href="mailto:${RECIPIENT}">${RECIPIENT}</a>.</p>
-        <p><button type="button" class="btn btn-quiet" data-action="sent">Anfrage ist abgeschickt, Liste leeren</button></p>`;
+    if (ok) {
+      form.reset();
+      clear();
+      copyButton.hidden = true;
+      status.innerHTML = `<p><strong>Danke, Ihre Anfrage ist bei uns angekommen.</strong> Wir antworten Ihnen per E-Mail und stimmen die Abholung mit Ihnen ab.</p>`;
     } else {
-      status.innerHTML = `<p><strong>Ihre Anfrage ist zu lang, um sie automatisch ins E-Mail-Programm zu übergeben.</strong> Bitte kopieren Sie den Text und senden Sie ihn an <a href="mailto:${RECIPIENT}">${RECIPIENT}</a>.</p>`;
+      // Keep list and form filled, so the visitor can retry or copy the text without losing anything.
+      copyButton.hidden = false;
+      status.innerHTML = `<p><strong>Ihre Anfrage konnte gerade nicht gesendet werden.</strong> Bitte versuchen Sie es in ein paar Minuten noch einmal. Oder kopieren Sie den Text und senden ihn per E-Mail an <a href="mailto:${RECIPIENT}">${RECIPIENT}</a>.</p>`;
     }
     status.focus();
   });
 
-  page.querySelector("[data-action='copy']").addEventListener("click", async () => {
+  copyButton.addEventListener("click", async () => {
     const text = mailText(currentMail());
     const note = page.querySelector("[data-copy-note]");
     try {
@@ -212,14 +223,6 @@ async function mountPage(page) {
     } catch {
       page.querySelector(".mail-preview").open = true;
       note.textContent = "Kopieren war nicht möglich. Bitte markieren Sie den Text in der Vorschau und kopieren Sie ihn selbst.";
-    }
-  });
-
-  status.addEventListener("click", (event) => {
-    if (event.target.closest("[data-action='sent']")) {
-      clear();
-      status.innerHTML = `<p><strong>Danke für Ihre Anfrage.</strong> Wir melden uns mit einem Abholtermin.</p>`;
-      status.focus();
     }
   });
 
@@ -258,7 +261,7 @@ function readCustomer(form) {
 }
 
 /**
- * Plain text of the mail including recipient and subject, for the preview and the clipboard.
+ * Plain text of the inquiry including recipient and subject, for the preview and the copy fallback.
  * @param {{subject: string, body: string}} mail Composed mail.
  * @returns {string} Text to show or copy.
  */

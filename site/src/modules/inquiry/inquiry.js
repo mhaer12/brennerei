@@ -1,7 +1,7 @@
 /**
  * Inquiry logic: the list of requested items and the e-mail built from it.
  * Pure functions on plain data; persistence and DOM live in store.js and view.js.
- * See docs/decisions/0002-inquiry-via-mailto.md for why the inquiry is sent as a mailto link.
+ * Sending lives in send.js.
  */
 
 import { PRODUCT_TYPES } from "../../shared/product-types.js";
@@ -9,12 +9,6 @@ import { formatEuro, formatVolume } from "../../shared/format.js";
 
 /** Highest quantity per line; protects the mail from absurd inputs. */
 export const MAX_QUANTITY = 99;
-
-/**
- * Length up to which a mailto link opens reliably in common mail programs.
- * Some clients (older Outlook versions) truncate around 2,000 characters.
- */
-export const MAILTO_SAFE_LENGTH = 1800;
 
 /**
  * @typedef {{id: string, quantity: number}} InquiryItem
@@ -131,18 +125,6 @@ export function composeMail(lines, customer) {
   if (customer.pickup?.trim()) out.push(`Abholung: ${customer.pickup.trim()}`);
   out.push("", "Ich bin mindestens 18 Jahre alt.", "", "Viele Grüße", customer.name);
   return { subject: `Anfrage über die Website: ${customer.name}`, body: out.join("\n") };
-}
-
-/**
- * Builds a mailto link. Line breaks become CRLF, which mail programs expect.
- * @param {string} to Recipient address.
- * @param {string} subject Mail subject.
- * @param {string} body Plain-text body with \n line breaks.
- * @returns {string} The mailto URL.
- */
-export function buildMailto(to, subject, body) {
-  const encode = (text) => encodeURIComponent(text.replace(/\r?\n/g, "\r\n"));
-  return `mailto:${to}?subject=${encode(subject)}&body=${encode(body)}`;
 }
 
 /**

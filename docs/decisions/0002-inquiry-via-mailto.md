@@ -1,6 +1,6 @@
 # 0002: Inquiries are sent through the visitor's mail program
 
-Date: 2026-12-13 · Status: accepted (Martin)
+Date: 2026-12-13 · Status: superseded by 0004 (form service Formhook)
 
 ## Context
 Visitors collect products into an inquiry list and send it to info@hofbrennerei-leisteneck.de. Constraints: no running costs, GDPR-compliant, pickup only, no payment. The old site used formsubmit.co, a US service without a data processing agreement.
