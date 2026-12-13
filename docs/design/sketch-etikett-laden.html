@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skizze: Etikett-Laden</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Alegreya+SC:wght@500;700&family=Alegreya:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #fbf8f1; --label: #f3ecdc; --ink: #2a2118; --muted: #5e5246; --red: #a8382c; --rule: #2a2118; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font: 18px/1.55 "Atkinson Hyperlegible", sans-serif; min-height: 900px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 64px; border-bottom: 1px solid #e4dccb; }
+  .mark { font: 34px/1 "UnifrakturMaguntia", serif; }
+  .mark small { display: block; font: 500 13px "Alegreya SC", serif; letter-spacing: .42em; margin-top: 4px; color: var(--muted); }
+  nav { display: flex; gap: 34px; font-weight: 700; } nav a { color: var(--ink); text-decoration: none; }
+  .bag { display: flex; align-items: center; gap: 10px; font-weight: 700; border: 2px solid var(--ink); padding: 10px 16px; border-radius: 4px; }
+  .bag b { background: var(--red); color: #fff; border-radius: 999px; padding: 0 9px; font-size: 15px; }
+  .intro { padding: 44px 64px 28px; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+  .intro h1 { font: 700 54px/1.08 "Alegreya", serif; max-width: 20ch; }
+  .intro p { max-width: 40ch; color: var(--muted); font-size: 19px; }
+  .filters { padding: 0 64px 22px; display: flex; gap: 10px; }
+  .chip { border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-weight: 700; font-size: 16px; }
+  .chip.on { background: var(--ink); color: var(--paper); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; padding: 0 64px; }
+  /* Each product card borrows the bottle label: double ruled frame, small caps, lot-style facts line. */
+  .card { background: var(--label); padding: 12px; outline: 1.5px solid var(--rule); outline-offset: -6px; }
+  .card img { width: 100%; height: 250px; object-fit: cover; display: block; }
+  .card .body { padding: 14px 10px 8px; border-top: 1px solid var(--rule); margin-top: 12px; }
+  .card .type { font: 500 14px "Alegreya SC", serif; letter-spacing: .2em; color: var(--red); }
+  .card h2 { font: 700 26px/1.15 "Alegreya", serif; margin: 2px 0 6px; }
+  .card .facts { font-size: 15px; color: var(--muted); }
+  .card .buy { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .card .price { font: 700 22px "Alegreya", serif; } .card .price small { display: block; font: 400 13px "Atkinson Hyperlegible"; color: var(--muted); }
+  .card button { font: 700 16px "Atkinson Hyperlegible"; background: var(--ink); color: var(--paper); border: 0; border-radius: 4px; padding: 11px 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="mark">Hofbrennerei<small>LEISTENECK · SEIT 2016</small></div>
+    <nav><a href="#">Brände &amp; Liköre</a><a href="#">Geschenke</a><a href="#">Über uns</a></nav>
+    <div class="bag">Anfrage <b>3</b></div>
+  </header>
+  <section class="intro">
+    <h1>Von Hand gebrannt, aus Obst der eigenen Wiesen.</h1>
+    <p>Sorten in die Anfrage legen und abschicken. Wir melden uns mit einem Abholtermin in Kröning.</p>
+  </section>
+  <div class="filters"><span class="chip on">Alle 22</span><span class="chip">Edelbrände</span><span class="chip">Geiste</span><span class="chip">Liköre</span><span class="chip">Spirituosen</span></div>
+  <section class="grid">
+    <article class="card"><img src="../../img/product-1.jpg" alt=""><div class="body"><div class="type">Edelbrand</div><h2>Apfelbrand, im Eichenfass</h2><div class="facts">41 % vol · 0,33 l</div><div class="buy"><span class="price">15,00 €<small>45,45 €/l</small></span><button>In die Anfrage</button></div></div></article>
+    <article class="card"><img src="../../img/product-2.jpg" alt=""><div class="body"><div class="type">Edelbrand</div><h2>Quitte</h2><div class="facts">41 % vol · 0,33 l</div><div class="buy"><span class="price">15,00 €<small>45,45 €/l</small></span><button>In die Anfrage</button></div></div></article>
+    <article class="card"><img src="../../img/product-10.jpg" alt=""><div class="body"><div class="type">Likör</div><h2>Walnusslikör</h2><div class="facts">25 % vol · 0,33 l</div><div class="buy"><span class="price">15,00 €<small>45,45 €/l</small></span><button>In die Anfrage</button></div></div></article>
+    <article class="card"><img src="../../img/product-13.jpg" alt=""><div class="body"><div class="type">Geist</div><h2>Vogelbeere</h2><div class="facts">41 % vol · 0,33 l</div><div class="buy"><span class="price">15,00 €<small>45,45 €/l</small></span><button>In die Anfrage</button></div></div></article>
+  </section>
+</body>
+</html>
