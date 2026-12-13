@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hofbrennerei Leisteneck – Edelbrände, Geiste und Liköre aus Kröning</title>
+  <meta name="description" content="Von Hand gebrannte Edelbrände, Geiste und Liköre der Hofbrennerei Leisteneck in Kröning. Sorten auswählen, unverbindlich anfragen, am Hof abholen.">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/alegreya-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="mark" href="./" aria-current="page">
+        <span class="mark-word">Hofbrennerei</span>
+        <span class="mark-sub">Leisteneck · seit 2016</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="./#sorten">Brände &amp; Liköre</a></li>
+          <li><a href="geschenke.html">Geschenke</a></li>
+          <li><a href="ueber-uns.html">Über uns</a></li>
+        </ul>
+      </nav>
+      <a class="bag" href="anfrage.html" data-feature="inquiry">Anfrage <span class="bag-count" data-inquiry-count data-empty>0</span></a>
+    </div>
+  </header>
+  <p class="visually-hidden" aria-live="polite" data-inquiry-live></p>
+  <main id="inhalt">
+    <div class="wrap">
+      <section class="intro">
+        <h1>Von Hand gebrannt, aus Obst von hier.</h1>
+        <div class="intro-side">
+          <p class="lead">Legen Sie Ihre Sorten in die Anfrage und schicken Sie sie ab. Wir melden uns mit einem Abholtermin in Kröning.</p>
+          <div class="season season-compact" data-season data-feature="seasonal-offers" hidden></div>
+        </div>
+      </section>
+      <section id="sorten" aria-labelledby="sorten-titel" data-catalog>
+        <h2 id="sorten-titel" class="visually-hidden">Unsere Sorten</h2>
+        <div class="filters" role="group" aria-label="Nach Sorte filtern" data-catalog-filters></div>
+        <p class="visually-hidden" role="status" data-catalog-status></p>
+        <ul class="catalog-grid" data-catalog-grid></ul>
+        <noscript><p class="catalog-empty">Für die Sortenliste wird JavaScript benötigt. Sie erreichen uns auch direkt unter <a href="mailto:info@hofbrennerei-leisteneck.de">info@hofbrennerei-leisteneck.de</a>.</p></noscript>
+      </section>
+    </div>
+    <section class="section" aria-labelledby="werte-titel">
+      <div class="wrap back-label">
+        <figure>
+          <img src="assets/img/hof/brennblase.jpg" alt="Kupferne Brennblase mit Kolonne und Schaugläsern in der Brennstube" width="960" height="1280" loading="lazy" decoding="async">
+          <figcaption>Unsere Brennanlage in Leisteneck.</figcaption>
+        </figure>
+        <div>
+          <div class="section-head">
+            <h2 id="werte-titel">Was uns wichtig ist</h2>
+          </div>
+          <dl class="values">
+            <div><dt>Obst aus der Region</dt><dd>Das Obst für unsere Edelbrände stammt aus eigenem Anbau und von Streuobstwiesen in der Nachbarschaft.</dd></div>
+            <div><dt>Handarbeit</dt><dd>Früchte auflesen, einmaischen, den Brennvorgang überwachen, die Qualität prüfen: Jeder Schritt passiert bei uns von Hand. So lernen wir mit jedem Brand dazu.</dd></div>
+            <div><dt>Natürlicher Geschmack</dt><dd>Wir verzichten auf Geschmacksverstärker und Zusatzstoffe. Was Sie schmecken, kommt aus der Frucht.</dd></div>
+          </dl>
+          <p class="values-more"><a class="text-link" href="ueber-uns.html">Mehr über die Hofbrennerei</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="geschenk-titel">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="geschenk-titel">Zum Verschenken</h2>
+          <p>Eine Flasche mit Ihrem eigenen Etikett, ein graviertes Holzfass oder schön verpackte Lieblingssorten.</p>
+        </div>
+        <ul class="offer-list" data-offers></ul>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="ablauf-titel" data-feature="inquiry">
+      <div class="wrap">
+        <div class="section-head"><h2 id="ablauf-titel">So läuft eine Anfrage</h2></div>
+      <ol class="steps">
+        <li><strong>Sorten auswählen</strong><span>Legen Sie Flaschen oder ein Geschenkangebot in Ihre Anfrage.</span></li>
+        <li><strong>Anfrage per E-Mail senden</strong><span>Ihr E-Mail-Programm öffnet sich mit der fertigen Liste. Unverbindlich.</span></li>
+        <li><strong>Abholen und bezahlen</strong><span>Wir melden uns mit einem Termin. Bezahlt wird bei der Abholung am Hof.</span></li>
+      </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p class="mark-word">Hofbrennerei</p>
+        <p class="mark-sub">Leisteneck · seit 2016</p>
+        <address>Wolfgang Hartshauser<br>Leisteneck 1a<br>84178 Kröning</address>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="mailto:info@hofbrennerei-leisteneck.de">info@hofbrennerei-leisteneck.de</a></li>
+          <li data-feature="inquiry"><a href="anfrage.html">Anfrage stellen</a></li>
+          <li>Abholung nach Absprache</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">Abgabe von Spirituosen nur an Personen ab 18 Jahren. Alle Preise sind Endpreise ab Hof.</p>
+    </div>
+  </footer>
+</body>
+</html>

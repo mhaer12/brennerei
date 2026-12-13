@@ -1,0 +1,50 @@
+/*
+ * Design tokens for the "Etikett-Laden" direction: paper, label cream, iron-gall ink and one label red.
+ * Every colour, font and spacing value used by site.css comes from here.
+ */
+:root {
+  /* Colour */
+  --color-paper: #fbf8f1;        /* page ground */
+  --color-label: #f3ecdc;        /* label cards and quiet surfaces */
+  --color-ink: #2a2118;          /* text, rules, primary buttons */
+  --color-muted: #5b4f43;        /* secondary text, 7:1 on paper */
+  --color-red: #a3352a;          /* type labels, inquiry count, focus; 5.9:1 on paper */
+  --color-line: #e2d8c4;         /* hairlines between sections */
+  --color-success: #3f5b2a;      /* confirmation text */
+
+  /* Type */
+  --font-mark: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --font-display: "Alegreya", Georgia, serif;
+  --font-caps: "Alegreya SC", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1.125rem;  /* 18px: generous for older readers */
+  --text-lg: 1.3125rem;   /* 21px */
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 1.75rem);
+  --text-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.5rem);
+  --text-3xl: clamp(2.3rem, 1.5rem + 3.2vw, 3.5rem);
+
+  /* Space (4/8 rhythm) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --page-max: 78rem;
+  --page-pad: clamp(1rem, 0.5rem + 3vw, 4rem);
+
+  /* Shape */
+  --radius-control: 4px;
+  --rule-frame: 1.5px solid var(--color-ink);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-press: 140ms;
+  --duration-state: 220ms;
+}

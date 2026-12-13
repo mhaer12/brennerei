@@ -1,0 +1,13 @@
+{
+  "name": "hofbrennerei-leisteneck",
+  "private": true,
+  "description": "Static website of Hofbrennerei Leisteneck",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python -m http.server 8765 --directory site"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_note": "Prices on request. Will be generated from the Google Sheet (docs/decisions/0003).",
+  "offers": [
+    {
+      "id": "flasche-eigenes-etikett",
+      "name": "Flasche mit eigenem Etikett",
+      "summary": "Eine unserer Sorten mit Ihrem Etikett: mit Foto, Karikatur oder Ihrem Spruch. Für Geburtstag, Abschied, Hochzeit oder Firmenfeier.",
+      "image": null
+    },
+    {
+      "id": "fass-mit-gravur",
+      "name": "Holzfass mit Gravur",
+      "summary": "Ein kleines Eichenfass mit Ihrem Wappen, Logo oder einer Widmung, zum Beispiel zur Geburt, gemeinsam zu öffnen zum 18.",
+      "image": null
+    },
+    {
+      "id": "geschenkverpackung",
+      "name": "Geschenkverpackung",
+      "summary": "Ein oder zwei Flaschen im Holzträger, in der Geschenktüte oder in Folie mit Schleife.",
+      "image": null
+    }
+  ],
+  "season": {
+    "title": "Weihnachten zum Verschenken",
+    "text": "Personalisierte Flaschen und Geschenkverpackungen brauchen etwas Vorlauf. Fragen Sie bitte rechtzeitig vor Weihnachten an."
+  }
+}

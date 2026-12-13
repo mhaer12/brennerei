@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anfrage – Hofbrennerei Leisteneck</title>
+  <meta name="description" content="Ihre Anfrage an die Hofbrennerei Leisteneck: Sorten prüfen, Kontaktdaten eintragen und per E-Mail senden.">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/alegreya-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="mark" href="./">
+        <span class="mark-word">Hofbrennerei</span>
+        <span class="mark-sub">Leisteneck · seit 2016</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="./#sorten">Brände &amp; Liköre</a></li>
+          <li><a href="geschenke.html">Geschenke</a></li>
+          <li><a href="ueber-uns.html">Über uns</a></li>
+        </ul>
+      </nav>
+      <a class="bag" href="anfrage.html" data-feature="inquiry" aria-current="page">Anfrage <span class="bag-count" data-inquiry-count data-empty>0</span></a>
+    </div>
+  </header>
+  <p class="visually-hidden" aria-live="polite" data-inquiry-live></p>
+  <main id="inhalt">
+    <div class="wrap" data-inquiry-page>
+      <section class="intro">
+        <h1>Ihre Anfrage</h1>
+        <p class="lead">Unverbindlich. Wir prüfen, was vorrätig ist, und melden uns mit einem Abholtermin. Bezahlt wird bei der Abholung.</p>
+      </section>
+      <div class="inquiry-layout">
+        <section aria-labelledby="liste-titel">
+          <h2 id="liste-titel" class="subhead">Ausgewählt</h2>
+          <div data-inquiry-lines></div>
+        </section>
+        <section aria-labelledby="kontakt-titel">
+          <h2 id="kontakt-titel" class="subhead">Ihre Angaben</h2>
+          <form class="form" id="inquiry-form" novalidate>
+            <div class="error-summary" data-error-summary tabindex="-1" role="alert" hidden></div>
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">E-Mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Telefon <span class="optional">(freiwillig)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="pickup">Wann möchten Sie abholen? <span class="optional">(freiwillig)</span></label>
+              <input type="text" id="pickup" name="pickup" aria-describedby="pickup-hint">
+              <p class="hint" id="pickup-hint">Zum Beispiel „Samstag Vormittag“ oder „vor Weihnachten“.</p>
+            </div>
+            <div class="field">
+              <label for="message">Nachricht <span class="optional">(freiwillig, wenn Sorten ausgewählt sind)</span></label>
+              <textarea id="message" name="message" aria-describedby="message-hint message-error"></textarea>
+              <p class="hint" id="message-hint">Bei Geschenken: Was soll auf Etikett oder Fass stehen?</p>
+              <p class="error" id="message-error"></p>
+            </div>
+            <div class="field">
+              <div class="check">
+                <input type="checkbox" id="age" name="age" required aria-describedby="age-error">
+                <label for="age">Ich bin mindestens 18 Jahre alt.</label>
+              </div>
+              <p class="error" id="age-error"></p>
+            </div>
+            <div class="field">
+              <div class="check">
+                <input type="checkbox" id="privacy" name="privacy" required aria-describedby="privacy-error">
+                <label for="privacy">Ich habe die <a href="datenschutz.html">Datenschutzhinweise</a> gelesen. Meine Angaben werden nur zur Bearbeitung der Anfrage verwendet.</label>
+              </div>
+              <p class="error" id="privacy-error"></p>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn">Anfrage per E-Mail senden</button>
+              <button type="button" class="btn btn-quiet" data-action="copy">Text kopieren</button>
+            </div>
+            <p class="hint" data-copy-note aria-live="polite">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht an info@hofbrennerei-leisteneck.de. Ohne E-Mail-Programm nutzen Sie „Text kopieren“.</p>
+            <div class="status" data-inquiry-status tabindex="-1" role="status" hidden></div>
+            <details class="mail-preview">
+              <summary>Vorschau der E-Mail</summary>
+              <pre data-inquiry-preview></pre>
+            </details>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p class="mark-word">Hofbrennerei</p>
+        <p class="mark-sub">Leisteneck · seit 2016</p>
+        <address>Wolfgang Hartshauser<br>Leisteneck 1a<br>84178 Kröning</address>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="mailto:info@hofbrennerei-leisteneck.de">info@hofbrennerei-leisteneck.de</a></li>
+          <li data-feature="inquiry"><a href="anfrage.html">Anfrage stellen</a></li>
+          <li>Abholung nach Absprache</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">Abgabe von Spirituosen nur an Personen ab 18 Jahren. Alle Preise sind Endpreise ab Hof.</p>
+    </div>
+  </footer>
+</body>
+</html>

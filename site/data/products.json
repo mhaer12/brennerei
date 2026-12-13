@@ -1,0 +1,205 @@
+{
+  "_note": "Source: poster 'Unsere Spezialitaeten' (Dec 2026). Prices and ABV of liqueurs without photo are unverified. Will be generated from the Google Sheet (docs/decisions/0003).",
+  "products": [
+    {
+      "id": "apfel-eichenfass",
+      "name": "Apfel im Eichenfass",
+      "type": "edelbrand",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/apfel-eichenfass.jpg",
+      "available": true
+    },
+    {
+      "id": "apfel-maulbeerfass",
+      "name": "Apfel im Maulbeerfass",
+      "type": "edelbrand",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/apfel-maulbeerfass.jpg",
+      "available": true
+    },
+    {
+      "id": "apfel-quitte",
+      "name": "Apfel-Quitte",
+      "type": "edelbrand",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/apfel-quitte.jpg",
+      "available": true
+    },
+    {
+      "id": "birne",
+      "name": "Birne",
+      "type": "edelbrand",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/birne.jpg",
+      "available": true
+    },
+    {
+      "id": "kirsche",
+      "name": "Kirsche",
+      "type": "edelbrand",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/kirsche.jpg",
+      "available": true
+    },
+    {
+      "id": "quitte",
+      "name": "Quitte",
+      "type": "edelbrand",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/quitte.jpg",
+      "available": true
+    },
+    {
+      "id": "weintrester",
+      "name": "Weintrester",
+      "type": "edelbrand",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/weintrester.jpg",
+      "available": true
+    },
+    {
+      "id": "zwetschge",
+      "name": "Zwetschge",
+      "type": "edelbrand",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/zwetschge.jpg",
+      "available": true
+    },
+    {
+      "id": "holunderbeere",
+      "name": "Holunderbeere",
+      "type": "geist",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/holunderbeere.jpg",
+      "available": true
+    },
+    {
+      "id": "vogelbeere",
+      "name": "Vogelbeere",
+      "type": "geist",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/vogelbeere.jpg",
+      "available": true
+    },
+    {
+      "id": "schwarze-johannisbeere-geist",
+      "name": "Schwarze Johannisbeere",
+      "type": "geist",
+      "abv": 41,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/schwarze-johannisbeere-geist.jpg",
+      "available": true
+    },
+    {
+      "id": "aronia",
+      "name": "Aronia",
+      "type": "likoer",
+      "abv": 25,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/aronia.jpg",
+      "available": true
+    },
+    {
+      "id": "himbeere",
+      "name": "Himbeere",
+      "type": "likoer",
+      "abv": 25,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": null,
+      "available": true
+    },
+    {
+      "id": "hopfen",
+      "name": "Hopfen",
+      "type": "likoer",
+      "abv": 25,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/hopfen.jpg",
+      "available": true
+    },
+    {
+      "id": "ingwer",
+      "name": "Ingwer",
+      "type": "likoer",
+      "abv": 25,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/ingwer.jpg",
+      "available": true
+    },
+    {
+      "id": "pfefferminz",
+      "name": "Pfefferminz",
+      "type": "likoer",
+      "abv": 25,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/pfefferminz.jpg",
+      "available": true
+    },
+    {
+      "id": "rote-johannisbeere",
+      "name": "Rote Johannisbeere",
+      "type": "likoer",
+      "abv": 25,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": null,
+      "available": true
+    },
+    {
+      "id": "schwarze-johannisbeere-likoer",
+      "name": "Schwarze Johannisbeere",
+      "type": "likoer",
+      "abv": 25,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": null,
+      "available": true
+    },
+    {
+      "id": "walnuss",
+      "name": "Walnuss",
+      "type": "likoer",
+      "abv": 25,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/walnuss.jpg",
+      "available": true
+    },
+    {
+      "id": "zitrone",
+      "name": "Zitrone",
+      "type": "likoer",
+      "abv": 25,
+      "volumeLitres": 0.33,
+      "priceEuro": 15,
+      "image": "assets/img/sorten/zitrone.jpg",
+      "available": true
+    }
+  ]
+}
