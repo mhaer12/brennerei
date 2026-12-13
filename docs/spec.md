@@ -75,5 +75,6 @@ Out of scope:
 - Product list: taken from the poster "Unsere Spezialitäten" (Dec 2026), not from the old `products.js`. Unverified: price 15 € for every variety, 25 % vol for all liqueurs, availability. Photos missing for Himbeere, Rote Johannisbeere, Schwarze Johannisbeere (Likör).
 - Engraved cask: the poster says "mit dem Brand aus deinem Obst oder als Fass einzeln". The site says only Wappen/Logo/Widmung, because Lohnbrennen is out of scope. Confirm wording.
 - Glossary corrected against the old site: Edelbrand min. 37.5 % vol (old: 38 %), Spirituose redefined (old text was wrong), Schnaps described as an unprotected term. Confirm with Wolfgang.
+- Distilling steps on the about page: the expanded texts contain inferred details (fermenting "for several weeks", column with several stages, cutting heads and tails, resting and diluting before bottling). Confirm with Wolfgang.
 - Form of address: the site uses "Sie" (the old contact page did; the posters use "du"). Confirm.
 - Better photos (farm, orchard, distilling) may be supplied later.
