@@ -3,11 +3,13 @@
 All work happens on branch `redesign`. `main` keeps the "Update im Gange" page live until task 10.
 Each task is 30–90 minutes, runs in its own session and ends with its verification step, a review and a local commit.
 
-Modules (one folder each under `src/modules/`, see `docs/architecture.md` once written in task 1):
+Modules (one folder each under `site/src/modules/`, see `docs/architecture.md`):
 - `catalog`: product list, filters, price per litre
 - `inquiry`: inquiry list, form, mail composition
 - `offers`: personalised bottles, gift sets, seasonal block (feature key `seasonal-offers`)
 - shared kernel `src/shared/`: tokens, header, footer, data loading
+
+Status 2026-12-13: tasks 1–7 done in one session on `site/` (Martin asked to implement the whole design). Tasks 8–10 need approval.
 
 | # | Task | Verification |
 |---|------|--------------|

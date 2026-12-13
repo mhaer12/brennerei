@@ -72,5 +72,8 @@ Out of scope:
 - VAT status: Is Wolfgang a small business (§ 19 UStG), a flat-rate farmer (§ 24 UStG), or does he charge regular VAT? Decides whether "inkl. MwSt." may be shown. Until clarified: "Endpreis, ab Hof".
 - VAT ID: unknown.
 - Phone number for the legal notice (the Christmas poster shows a WhatsApp number; confirm whether it may be published).
-- Current product list, prices and photos (to be supplied).
+- Product list: taken from the poster "Unsere Spezialitäten" (Dec 2026), not from the old `products.js`. Unverified: price 15 € for every variety, 25 % vol for all liqueurs, availability. Photos missing for Himbeere, Rote Johannisbeere, Schwarze Johannisbeere (Likör).
+- Engraved cask: the poster says "mit dem Brand aus deinem Obst oder als Fass einzeln". The site says only Wappen/Logo/Widmung, because Lohnbrennen is out of scope. Confirm wording.
+- Glossary corrected against the old site: Edelbrand min. 37.5 % vol (old: 38 %), Spirituose redefined (old text was wrong), Schnaps described as an unprotected term. Confirm with Wolfgang.
+- Form of address: the site uses "Sie" (the old contact page did; the posters use "du"). Confirm.
 - Better photos (farm, orchard, distilling) may be supplied later.
